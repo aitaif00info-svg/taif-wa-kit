@@ -320,7 +320,8 @@ function applyStatus(s) {
   }
 
   // keep the admin number in sync with the linked WhatsApp account
-  if (s.adminNumber) {
+  const anyLinked = devices.some((d) => d.connected);
+  if (s.adminNumber && anyLinked) {
     const adminEl = $('#setAdminNumber');
     if (adminEl && document.activeElement !== adminEl) adminEl.value = s.adminNumber;
     const chip = $('#accountChip');
