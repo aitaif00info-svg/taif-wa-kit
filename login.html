@@ -1,0 +1,300 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080604" />
+  <title>WA AI Studio — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080604;
+      --bg-soft: #0c0906;
+      --panel: #120d08;
+      --panel-2: #1a120a;
+      --border: #2a1f12;
+      --border-strong: #3d2e1a;
+      --text: #f5efe3;
+      --muted: #a8967a;
+      --gold: #ffc24b;
+      --gold-2: #ffe19a;
+      --orange: #ff7a00;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 60% 45% at 50% -10%, rgba(255, 194, 75, 0.14), transparent 70%),
+        radial-gradient(ellipse 45% 40% at 85% 110%, rgba(255, 122, 0, 0.1), transparent 70%),
+        var(--bg);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      padding: 36px 32px 32px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, var(--panel-2), var(--panel) 58%, var(--bg-soft));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 225, 154, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .logo-badge {
+      width: 46px;
+      height: 46px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #1a1005;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold) 60%, var(--orange));
+      box-shadow: 0 6px 18px rgba(255, 140, 0, 0.35);
+    }
+
+    .logo-badge svg { width: 24px; height: 24px; }
+
+    .brand-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .built-by {
+      margin-top: 3px;
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      color: #7d6c52;
+    }
+    .built-by strong { color: var(--gold-2); font-weight: 700; }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      font: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: rgba(8, 6, 4, 0.55);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder { color: #6e5f49; }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 194, 75, 0.14);
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .error {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      color: #ffb3a6;
+      background: rgba(255, 80, 50, 0.09);
+      border: 1px solid rgba(255, 80, 50, 0.3);
+    }
+
+    .error.show { display: block; }
+
+    button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #1a1005;
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold) 60%, var(--orange));
+      box-shadow: 0 8px 22px rgba(255, 140, 0, 0.32);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px rgba(255, 140, 0, 0.42);
+    }
+
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.6; cursor: default; }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #6e5f49;
+      text-align: center;
+    }
+
+    .hint code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--gold-2);
+      background: rgba(255, 194, 75, 0.08);
+      border: 1px solid rgba(255, 194, 75, 0.16);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+      font-size: 11px;
+      color: #6e5f49;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text);
+      background: #1b140d;
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span class="logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">WA AI STUDIO</div>
+        <div class="brand-sub">WhatsApp AI Control</div>
+        <div class="built-by">Developed by <strong>TAIF</strong></div>
+      </div>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p class="lead">Sign in to your dashboard to manage devices, rules and replies.</p>
+
+    <div class="error" id="errorBox" role="alert"></div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="user">Username</label>
+        <input type="text" id="user" name="username" autocomplete="username" required autofocus />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" id="submitBtn">Sign In</button>
+    </form>
+
+    <p class="hint" id="hintText">Enter the dashboard username and password to continue.</p>
+  </main>
+
+  <script>
+    (async function () {
+      const form = document.getElementById('loginForm');
+      const errorBox = document.getElementById('errorBox');
+      const submitBtn = document.getElementById('submitBtn');
+
+      async function afterAdmin(data) {
+        location.replace('/');
+      }
+
+      try {
+        const res = await fetch('/api/auth');
+        const data = await res.json();
+        if (data.authed) return afterAdmin(data);
+      } catch (e) {}
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.className = 'error';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in…';
+        try {
+          const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              user: document.getElementById('user').value.trim(),
+              password: document.getElementById('password').value
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || 'Login failed');
+          await afterAdmin(data);
+        } catch (err) {
+          errorBox.textContent = err.message;
+          errorBox.className = 'error show';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In';
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
