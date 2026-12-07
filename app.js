@@ -319,6 +319,19 @@ function applyStatus(s) {
     }
   }
 
+  // keep the admin number in sync with the linked WhatsApp account
+  if (s.adminNumber) {
+    const adminEl = $('#setAdminNumber');
+    if (adminEl && document.activeElement !== adminEl) adminEl.value = s.adminNumber;
+    const chip = $('#accountChip');
+    if (chip) {
+      const num = String(s.adminNumber).replace(/@c\.us$/, '');
+      chip.textContent = '📱 +' + num;
+      chip.style.display = '';
+      chip.title = 'Linked WhatsApp number';
+    }
+  }
+
   // keep the QR modal fresh
   if (qrDeviceId) {
     const d = devices.find((x) => x.id === qrDeviceId);
